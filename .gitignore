@@ -1,0 +1,4 @@
+evidence/
+rendered*.yaml
+*.tgz
+.trivy-cache/

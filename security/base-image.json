@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-07",
+  "method": "Lecture seule des API publiques Docker Hub, du registre OCI Docker et du dépôt GitHub officiel ; aucun téléchargement de couche ni exécution Docker.",
+  "recommended": {
+    "repository": "nginx/nginx-unprivileged",
+    "tag": "1.30.8-alpine",
+    "alias_verified": "stable-alpine",
+    "manifest_index_digest": "sha256:6d0c064fead7c19190cfaefb10a39281936be40cf2420da36596c74b4ebd82fd",
+    "linux_amd64_manifest_digest": "sha256:602e4a1f35963d8888d3b2cf909ef09017d54ca12619f58183afda38b1d7fa63",
+    "dockerfile_from": "FROM nginx/nginx-unprivileged:1.30.8-alpine@sha256:6d0c064fead7c19190cfaefb10a39281936be40cf2420da36596c74b4ebd82fd",
+    "tag_last_updated_utc": "2026-12-07T03:11:13.417315Z",
+    "amd64_image_created_utc": "2026-12-07T01:02:13.386877359Z",
+    "config_user": "101",
+    "config_exposed_port": "8080/tcp",
+    "config_nginx_version": "1.30.8",
+    "config_oci_license": "Apache-2.0",
+    "config_oci_revision": "a7b20d4b8f93d75a4fe0db4d7fa689127d348ca2",
+    "config_maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>",
+    "tag_api_url": "https://hub.docker.com/v2/repositories/nginx/nginx-unprivileged/tags/1.30.8-alpine",
+    "stable_alias_api_url": "https://hub.docker.com/v2/repositories/nginx/nginx-unprivileged/tags/stable-alpine",
+    "tag_page_url": "https://hub.docker.com/r/nginx/nginx-unprivileged/tags?name=1.30.8-alpine",
+    "official_dockerfile_url": "https://github.com/nginx/docker-nginx-unprivileged/blob/main/stable/alpine/Dockerfile",
+    "source_revision_url": "https://github.com/nginx/docker-nginx-unprivileged/tree/a7b20d4b8f93d75a4fe0db4d7fa689127d348ca2",
+    "notes": "Le tag numéroté et l'alias stable-alpine ont le même digest lors de la vérification. Le digest d'index OCI fixe le choix multiarchitecture ; l'architecture amd64 est explicitement présente et sa configuration confirme UID101, TCP8080 et NGINX1.30.8. Ce contrôle ne remplace pas le scan Trivy réel ni une vérification cryptographique de provenance."
+  },
+  "slim_alternative": {
+    "repository": "nginx/nginx-unprivileged",
+    "tag": "1.30.8-alpine-slim",
+    "alias_verified": "stable-alpine-slim",
+    "manifest_index_digest": "sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b",
+    "linux_amd64_manifest_digest": "sha256:72ec6b12f6457e03ff2661d4b33f191dc794eb01d7cfefcbc0739e66489a1a3e",
+    "dockerfile_from": "FROM nginx/nginx-unprivileged:1.30.8-alpine-slim@sha256:b0e2380aaf8e6e64528e8e3bd2ca580c358b510388395d65aead739a0eb56b7b",
+    "tag_last_updated_utc": "2026-12-07T00:58:54.995844Z",
+    "tag_api_url": "https://hub.docker.com/v2/repositories/nginx/nginx-unprivileged/tags/1.30.8-alpine-slim",
+    "notes": "Alternative officielle à comparer pour une simple page statique sans modules additionnels. Le nombre de vulnérabilités et le fonctionnement restent à mesurer dans le laboratoire."
+  },
+  "licensing": {
+    "repository_license": "Apache-2.0",
+    "license_url": "https://github.com/nginx/docker-nginx-unprivileged/blob/main/LICENSE",
+    "caveat": "La licence du dépôt et l'étiquette OCI ne remplacent pas l'inventaire des licences des différents composants de l'image."
+  },
+  "baseline_and_decision": "Conserver la référence nginxinc/nginx-unprivileged:1.27-alpine de l'énoncé pour le scan initial et la comparaison. Si des HIGH/CRITICAL corrigibles bloquent le gate, reconstruire avec la référence maintenue et immuable proposée, puis conserver le scan obtenu. Ne pas annoncer à l'avance un scan sans vulnérabilité.",
+  "official_sources": [
+    "https://github.com/nginx/docker-nginx-unprivileged",
+    "https://hub.docker.com/r/nginx/nginx-unprivileged",
+    "https://github.com/nginx/docker-nginx-unprivileged/blob/main/SECURITY.md",
+    "https://github.com/nginx/docker-nginx-unprivileged/blob/main/LICENSE"
+  ]
+}

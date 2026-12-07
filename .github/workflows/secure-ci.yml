@@ -1,0 +1,65 @@
+name: Secure CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CHART_PATH: ./charts/web-hardened
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      # Official actions/checkout v7.0.1; commit verified before authoring.
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+
+    - name: Setup Helm
+      # Official azure/setup-helm v5.1.0; commit verified before authoring.
+      uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e
+      with:
+        version: v3.22.2
+        checksum-policy: required
+
+    - name: Build image
+      run: docker build -t tp6-web:${{ github.sha }} .
+
+    - name: Scan image
+      # Official aquasecurity/trivy-action v0.36.0; commit verified before authoring.
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+      with:
+        version: v0.77.0
+        scan-type: image
+        scanners: vuln
+        image-ref: tp6-web:${{ github.sha }}
+        format: table
+        exit-code: '1'
+        severity: CRITICAL,HIGH
+        ignore-unfixed: false
+
+    - name: Helm lint
+      run: helm lint "$CHART_PATH"
+
+    - name: Render Kubernetes manifests
+      run: helm template web "$CHART_PATH" --namespace tp6-secure > rendered.yaml
+
+    - name: Scan Kubernetes manifests
+      # Official aquasecurity/trivy-action v0.36.0; commit verified before authoring.
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+      with:
+        version: v0.77.0
+        scan-type: config
+        scan-ref: rendered.yaml
+        format: table
+        exit-code: '1'
+        severity: CRITICAL,HIGH

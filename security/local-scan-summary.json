@@ -1,0 +1,218 @@
+{
+  "recorded_at_utc": "2026-12-07T20:20:15.096736+00:00",
+  "environment": "Kali Linux container tp6-kali-badr, user badr, hostname badr; local kind cluster tp3-badr",
+  "stages": 30,
+  "commands": 88,
+  "image_scans": {
+    "baseline": {
+      "file": "image-baseline.json",
+      "counts": {
+        "CRITICAL": 3,
+        "HIGH": 75,
+        "MEDIUM": 109,
+        "LOW": 49
+      },
+      "total": 236,
+      "unique_cves": 162
+    },
+    "maintained": {
+      "file": "image-remediated.json",
+      "counts": {
+        "HIGH": 3,
+        "MEDIUM": 1
+      },
+      "total": 4,
+      "unique_cves": 2
+    },
+    "final": {
+      "file": "image-final.json",
+      "counts": {},
+      "total": 0,
+      "unique_cves": 0
+    }
+  },
+  "configuration_scans": {
+    "baseline": {
+      "file": "config-baseline.json",
+      "counts": {
+        "HIGH": 1,
+        "LOW": 3
+      },
+      "total": 4,
+      "findings": [
+        {
+          "ID": "KSV-0014",
+          "Severity": "HIGH",
+          "Title": "Root file system is not read-only",
+          "Resolution": "Change 'containers[].securityContext.readOnlyRootFilesystem' to 'true'."
+        },
+        {
+          "ID": "KSV-0020",
+          "Severity": "LOW",
+          "Title": "Runs with UID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsUser' to an integer > 10000."
+        },
+        {
+          "ID": "KSV-0021",
+          "Severity": "LOW",
+          "Title": "Runs with GID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsGroup' to an integer > 10000."
+        },
+        {
+          "ID": "KSV-0110",
+          "Severity": "LOW",
+          "Title": "Workloads in the default namespace",
+          "Resolution": "Set 'metadata.namespace' to a non-default namespace."
+        }
+      ]
+    },
+    "hardened": {
+      "file": "config-secure-final-full.json",
+      "counts": {
+        "LOW": 2
+      },
+      "total": 2,
+      "findings": [
+        {
+          "ID": "KSV-0020",
+          "Severity": "LOW",
+          "Title": "Runs with UID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsUser' to an integer > 10000."
+        },
+        {
+          "ID": "KSV-0021",
+          "Severity": "LOW",
+          "Title": "Runs with GID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsGroup' to an integer > 10000."
+        }
+      ]
+    },
+    "weak": {
+      "file": "config-weak-final-full.json",
+      "counts": {
+        "MEDIUM": 2,
+        "LOW": 2
+      },
+      "total": 4,
+      "findings": [
+        {
+          "ID": "KSV-0001",
+          "Severity": "MEDIUM",
+          "Title": "Can elevate its own privileges",
+          "Resolution": "Set 'set containers[].securityContext.allowPrivilegeEscalation' to 'false'."
+        },
+        {
+          "ID": "KSV-0012",
+          "Severity": "MEDIUM",
+          "Title": "Runs as root user",
+          "Resolution": "Set 'containers[].securityContext.runAsNonRoot' to true."
+        },
+        {
+          "ID": "KSV-0020",
+          "Severity": "LOW",
+          "Title": "Runs with UID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsUser' to an integer > 10000."
+        },
+        {
+          "ID": "KSV-0021",
+          "Severity": "LOW",
+          "Title": "Runs with GID <= 10000",
+          "Resolution": "Set 'containers[].securityContext.runAsGroup' to an integer > 10000."
+        }
+      ]
+    }
+  },
+  "rbac": [
+    {
+      "stage": "E3",
+      "command": "kubectl auth can-i get deployments -n tp6-secure --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "yes",
+      "rc": 0
+    },
+    {
+      "stage": "E3",
+      "command": "kubectl auth can-i create deployments -n tp6-secure --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "yes",
+      "rc": 0
+    },
+    {
+      "stage": "E3",
+      "command": "kubectl auth can-i delete namespaces --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E3",
+      "command": "kubectl auth can-i create clusterroles --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E3",
+      "command": "kubectl auth can-i get secrets -n tp6-secure --as=system:serviceaccount:tp6-secure:web",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E4",
+      "command": "kubectl auth can-i get pods -n tp6-secure --as=system:serviceaccount:tp6-secure:web",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E4",
+      "command": "kubectl auth can-i list secrets -n tp6-secure --as=system:serviceaccount:tp6-secure:web",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E4",
+      "command": "kubectl auth can-i create serviceaccounts -n tp6-secure --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "no",
+      "rc": 1
+    },
+    {
+      "stage": "E4",
+      "command": "kubectl auth can-i create serviceaccounts -n tp6-secure --as=system:serviceaccount:tp6-secure:tp-deployer",
+      "answer": "yes",
+      "rc": 0
+    }
+  ],
+  "runtime": {
+    "replicas_ready": 2,
+    "uid": 101,
+    "gid": 101,
+    "cap_eff": "0000000000000000",
+    "no_new_privs": 1,
+    "seccomp": 2,
+    "token_mounted": false,
+    "read_only_rootfs": true,
+    "writable_volumes": [
+      "/tmp",
+      "/var/cache/nginx",
+      "/var/run"
+    ],
+    "requests": {
+      "cpu": "50m",
+      "memory": "64Mi"
+    },
+    "limits": {
+      "cpu": "250m",
+      "memory": "128Mi"
+    },
+    "image_ids": [
+      "sha256:0f4a777f86582c73070640406fea30737268b77a2213706829e0d53fca8be032",
+      "sha256:0f4a777f86582c73070640406fea30737268b77a2213706829e0d53fca8be032"
+    ]
+  },
+  "http_status": "HTTP/1.1 200 OK",
+  "port_forward_stopped": true,
+  "release": {
+    "name": "web",
+    "namespace": "tp6-secure",
+    "revision": 2,
+    "status": "deployed"
+  },
+  "github_actions_status": "Not executed by local laboratory agent; parent will manage real remote run",
+  "cleanup_status": "Not performed; release retained for final GUI captures and CI verification"
+}

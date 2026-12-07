@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-12-07",
+  "method": "Pages de publication officielles et API REST GitHub releases/latest + git/ref/tags ; les objets de tags annotés ont été déréférencés jusqu'au commit. Aucune action ni aucun pipeline n'a été exécuté pour cette recherche.",
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1",
+      "release_url": "https://github.com/actions/checkout/releases/tag/v7.0.1",
+      "commit_url": "https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "ref_api_url": "https://api.github.com/repos/actions/checkout/git/ref/tags/v7.0.1",
+      "published_at": "2026-07-20T15:10:05Z",
+      "with": {"persist-credentials": false},
+      "notes": "Version majeure actuelle selon la page officielle. Le workflow du TP utilise pull_request, pas pull_request_target ; ne pas activer allow-unsafe-pr-checkout. Vérifier la compatibilité du runner pour cette version."
+    },
+    {
+      "repository": "aquasecurity/trivy-action",
+      "version": "v0.36.0",
+      "sha": "ed142fd0673e97e23eac54620cfb913e5ce36c25",
+      "uses": "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0",
+      "release_url": "https://github.com/aquasecurity/trivy-action/releases/tag/v0.36.0",
+      "commit_url": "https://github.com/aquasecurity/trivy-action/commit/ed142fd0673e97e23eac54620cfb913e5ce36c25",
+      "ref_api_url": "https://api.github.com/repos/aquasecurity/trivy-action/git/ref/tags/v0.36.0",
+      "published_at": "2026-04-22T09:39:33Z",
+      "with": {"version": "v0.77.0"},
+      "action_yaml_url": "https://raw.githubusercontent.com/aquasecurity/trivy-action/ed142fd0673e97e23eac54620cfb913e5ce36c25/action.yaml",
+      "notes": "Le tag de release est annoté : utiliser le SHA du commit déréférencé. Cette action propose par défaut Trivy v0.70.0 ; préciser version: v0.77.0 pour aligner la CLI locale et la CI. La release officielle v0.35.0 décrit aussi la migration des tags après l'incident de chaîne logicielle ; choisir les références actuelles contrôlées. L'action utilise elle-même setup-trivy et actions/cache épinglés par SHA. Le pinning ne certifie pas l'absence de vulnérabilité."
+    },
+    {
+      "repository": "Azure/setup-helm",
+      "version": "v5.1.0",
+      "sha": "2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
+      "uses": "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0",
+      "release_url": "https://github.com/Azure/setup-helm/releases/tag/v5.1.0",
+      "commit_url": "https://github.com/Azure/setup-helm/commit/2f5e7bc67f1f9972ab16657bb795f36d8f04de0e",
+      "ref_api_url": "https://api.github.com/repos/Azure/setup-helm/git/ref/tags/v5.1.0",
+      "published_at": "2026-11-09T22:43:31Z",
+      "with": {"version": "v3.22.2", "checksum-policy": "required"},
+      "action_yaml_url": "https://raw.githubusercontent.com/Azure/setup-helm/2f5e7bc67f1f9972ab16657bb795f36d8f04de0e/action.yml",
+      "notes": "Fixer explicitement Helm 3 : la version latest peut maintenant résoudre Helm 4. checksum-policy: required est un input effectivement présent dans cette version. Action Node24 ; utiliser un runner compatible."
+    }
+  ],
+  "tools": {
+    "helm3": {
+      "version": "v3.22.2",
+      "commit_sha": "408a02119ceab973b89c93f17bd2b00400dc9ae5",
+      "release_url": "https://github.com/helm/helm/releases/tag/v3.22.2",
+      "published_at": "2026-12-06T22:46:42Z",
+      "linux_amd64_url": "https://get.helm.sh/helm-v3.22.2-linux-amd64.tar.gz",
+      "linux_amd64_sha256": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+      "checksum_url": "https://get.helm.sh/helm-v3.22.2-linux-amd64.tar.gz.sha256sum",
+      "notes": "Dernière release stable de la branche 3 trouvée dans les 100 releases officielles. Publication de sécurité : préférer cette version à la v3.16.4 ancienne de l'exemple. Contrôler la compatibilité avec la version Kubernetes réelle.",
+      "docs": ["https://helm.sh/docs/v3/topics/version_skew/", "https://helm.sh/docs/v3/helm/helm_lint/", "https://helm.sh/docs/v3/helm/helm_template/"]
+    },
+    "trivy": {
+      "version": "v0.77.0",
+      "commit_sha": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "release_url": "https://github.com/aquasecurity/trivy/releases/tag/v0.77.0",
+      "published_at": "2026-12-01T10:54:41Z",
+      "linux_amd64_url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz",
+      "linux_amd64_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+      "checksum_url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_checksums.txt",
+      "notes": "SHA256 de l'archive confirmé dans le champ digest des assets de la release GitHub. Le scan dépend aussi de la base de vulnérabilités et des contrôles téléchargés : enregistrer versions et date du scan.",
+      "docs": ["https://trivy.dev/docs/latest/references/configuration/cli/trivy_image/", "https://trivy.dev/docs/latest/scanner/misconfiguration/", "https://trivy.dev/docs/latest/configuration/filtering/"]
+    }
+  },
+  "base_image": {
+    "baseline_from_assignment": "nginxinc/nginx-unprivileged:1.27-alpine",
+    "decision": "Scanner la référence demandée pour établir une référence ; ne pas supposer qu'elle passe le gate en décembre 2026. En cas de résultat bloquant, documenter les CVE et adopter une image maintenue contrôlée, avec un digest vérifié et un nouveau scan, avant le déploiement retenu comme sécurisé.",
+    "official_repository": "https://github.com/nginx/docker-nginx-unprivileged",
+    "official_security_policy": "https://github.com/nginx/docker-nginx-unprivileged/blob/main/SECURITY.md",
+    "registry_note": "Le README officiel indique désormais nginx/nginx-unprivileged sur Docker Hub pour les versions récentes ; nginxinc/nginx-unprivileged reste l'emplacement des versions antérieures à 1.31.7 mainline et 1.30.6 stable. Ne pas simplement changer le numéro sous l'ancien nom sans vérifier l'existence de l'image.",
+    "production_note": "Un tag reste mutable. Un digest fige l'image choisie mais ne prouve ni sa provenance ni l'absence de vulnérabilité."
+  },
+  "workflow_notes": [
+    "permissions: contents: read au niveau du workflow et du job ; pas de packages: write, id-token: write ou secret cloud pour ce TP sans publication ni déploiement distant.",
+    "Le build et le scan CI doivent utiliser exactement tp6-web:${{ github.sha }}.",
+    "Le scan d'image bloque HIGH/CRITICAL corrigibles avec exit-code: '1' et ignore-unfixed: true selon l'énoncé ; conserver séparément l'inventaire des vulnérabilités sans correctif.",
+    "Le scan de configuration bloque HIGH/CRITICAL avec exit-code: '1'. Le scan local sans cet argument peut afficher des alertes tout en retournant 0.",
+    "Un code non nul peut aussi signaler une erreur technique. Ne pas interpréter une panne de téléchargement de base comme une vulnérabilité bloquante.",
+    "Un workflow rédigé et des commandes locales ne constituent pas une preuve d'exécution GitHub Actions. Utiliser uniquement un vrai run URL si un run est effectivement déclenché et observé."
+  ]
+}
