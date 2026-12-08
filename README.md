@@ -76,3 +76,9 @@ Le statut du vrai run distant doit être ajouté séparément ; ces preuves sont
 `security/local-scan-summary.json` contient les résultats résumés ; les rapports
 et traces détaillés de `evidence/` sont exclus de Git. Les vulnérabilités non
 corrigées ne sont pas ignorées (`ignore-unfixed: false`).
+
+## Exécution GitHub Actions vérifiée
+
+Le [workflow Secure CI](https://github.com/Kimperi/TP06-Devsecops/actions/runs/47910711277) a réellement terminé avec succès sur le commit `375ad72bae28fff3866e892172ee03123fb3f918`. Les métadonnées vérifiées figurent dans `security/github-ci-summary.json`.
+
+La reprise du laboratoire dans le terminal graphique Kali a produit 69 commandes et 48 captures natives pour le compte rendu. Après sauvegarde des preuves, la release et le namespace TP6 ont été nettoyés.

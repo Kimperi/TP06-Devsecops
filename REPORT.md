@@ -318,11 +318,11 @@ Suspendre les exécutions concernées et isoler le runner ; préserver les trace
 
 Le workflow final utilise les SHA vérifiés des actions officielles, `contents: read`, `persist-credentials: false`, Helm 3.22.2 et Trivy 0.77.0. Il construit et scanne le même tag `tp6-web:${{ github.sha }}`, puis rend et scanne le Chart renforcé. Les gates image et configuration bloquent HIGH/CRITICAL avec exit-code 1. Aucune publication d’image ni connexion distante au cluster n’est configurée.
 
-Au moment de ce rapport local, aucune exécution GitHub Actions n’a été déclenchée par l’agent du laboratoire. Cette section doit être complétée par le vrai lien de run et son résultat si un run distant est ensuite effectué. Une vérification locale n’est pas un pipeline distant réussi. Les constructions CI et locale utilisent la même recette, sans preuve d’identité binaire entre leurs artefacts.
+Le workflow a réellement été exécuté sur GitHub Actions après le push du commit `375ad72bae28fff3866e892172ee03123fb3f918`. Le [run 47910711277](https://github.com/Kimperi/TP06-Devsecops/actions/runs/47910711277) s’est terminé avec **success** : checkout, installation Helm, construction, scan d’image, lint, rendu et scan de configuration ont réussi. Le run a commencé le 7 décembre 2026 à 20:22:54 UTC et s’est terminé à 20:23:35 UTC. Les constructions CI et locale utilisent la même recette, sans preuve d’identité binaire entre leurs artefacts. Les métadonnées publiques vérifiées sont dans `security/github-ci-summary.json`.
 
 ## Nettoyage et conservation des preuves
 
-Le namespace et la release sont volontairement conservés à ce stade pour les dernières captures graphiques réelles et les vérifications de CI. Le port-forward est arrêté. Aucun nettoyage du namespace n’est annoncé comme exécuté. Après sauvegarde des preuves et vérification du contexte, les commandes de nettoyage du TP sont `helm uninstall web -n tp6-secure`, puis `kubectl delete namespace tp6-secure` et la vérification de son absence.
+Après préservation des preuves, la réalisation a été reprise dans le véritable terminal graphique XFCE de Kali le 8 décembre 2026 : **69 commandes et 48 captures natives**, avec les retours observés. Le port-forward a été arrêté ; `helm uninstall web -n tp6-secure` puis `kubectl delete namespace tp6-secure` ont été exécutés. La vérification finale renvoie `NotFound`, résultat attendu. Le cluster local et le namespace du TP3 sont conservés.
 
 ## Sources
 
